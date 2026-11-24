@@ -1,90 +1,96 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lobo Games — Tienda de Videojuegos</title>
-  <link rel="stylesheet" href="css/base/tokens.css">
-  <link rel="stylesheet" href="css/base/reset.css">
-  <link rel="stylesheet" href="css/components/button.css">
-  <link rel="stylesheet" href="css/components/search.css">
-  <link rel="stylesheet" href="css/layout/header.css">
-  <link rel="stylesheet" href="css/layout/main.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lobo Games — Catálogo</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="#" class="header__brand">LOBO GAMES</a>
+      <a href="#inicio" class="header__brand">LOBO GAMES</a>
 
-      <input type="checkbox" id="menu-toggle" class="header__toggle">
-      <label for="menu-toggle" class="header__toggle-label" aria-label="Abrir menú">☰</label>
+      <input type="checkbox" id="nav-toggle" class="header__toggle" aria-label="Abrir menú" />
+      <label for="nav-toggle" class="header__toggle-label" aria-hidden="true">☰</label>
 
       <nav class="header__nav" aria-label="Navegación principal">
         <ul class="header__nav-list">
-          <li><a href="#" class="header__nav-link">Tienda</a></li>
-          <li><a href="#" class="header__nav-link">Ofertas</a></li>
-          <li><a href="#" class="header__nav-link">Biblioteca</a></li>
+          <li><a href="#inicio" class="header__nav-link header__nav-link--active">Inicio</a></li>
+          <li><a href="#catalogo" class="header__nav-link">Catálogo</a></li>
+          <li><a href="#ofertas" class="header__nav-link">Ofertas</a></li>
+          <li><a href="#contacto" class="header__nav-link">Contacto</a></li>
         </ul>
       </nav>
-
-      <form class="search-form" role="search">
-        <input type="search" class="search-form__input" placeholder="Buscar juegos..." aria-label="Buscar juegos">
-        <button type="submit" class="search-form__btn">Buscar</button>
-      </form>
     </div>
   </header>
 
-  <main class="main">
-    <section class="catalog" aria-labelledby="catalog-heading">
+  <main id="inicio" class="main">
+    <section id="catalogo" class="catalog" aria-labelledby="catalogo-titulo">
       <div class="catalog__inner">
-        <header class="catalog__header">
-          <h1 id="catalog-heading" class="catalog__title">Juegos destacados</h1>
-          <p class="catalog__subtitle">Explora títulos populares y ofertas de la semana</p>
-        </header>
+        <div class="catalog__header">
+          <h1 id="catalogo-titulo" class="catalog__title">Catálogo de Juegos</h1>
+          <p class="catalog__subtitle">Explora los títulos destacados de Lobo Games.</p>
+        </div>
 
         <div class="catalog__grid">
           <article class="game-card">
             <div class="game-card__media">
-              <span class="game-card__badge game-card__badge--sale">-25%</span>
+              <img src="https://placehold.co/600x375/181d2a/f3f6fc?text=Juego+1" alt="Portada de Juego 1" class="game-card__img" />
             </div>
-            <div class="game-card__body">
-              <h2 class="game-card__title">Cyber Wolf 2077</h2>
-              <p class="game-card__genre">Acción · RPG</p>
-              <div class="game-card__footer">
-                <span class="game-card__price">$44.99</span>
-                <a href="#" class="btn btn--primary">Ver juego</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="game-card">
-            <div class="game-card__media"></div>
-            <div class="game-card__body">
-              <h2 class="game-card__title">Echoes of the Sierra</h2>
-              <p class="game-card__genre">Aventura · Indie</p>
-              <div class="game-card__footer">
-                <span class="game-card__price">$19.99</span>
-                <a href="#" class="btn btn--primary">Ver juego</a>
-              </div>
+            <div>
+              <h2 class="game-card__title">Aventura Nocturna</h2>
+              <p class="game-card__meta">Acción • PC / Consola</p>
+              <p class="game-card__price">$29.99</p>
             </div>
           </article>
 
           <article class="game-card">
             <div class="game-card__media">
-              <span class="game-card__badge game-card__badge--new">Nuevo</span>
+              <img src="https://placehold.co/600x375/181d2a/f3f6fc?text=Juego+2" alt="Portada de Juego 2" class="game-card__img" />
             </div>
-            <div class="game-card__body">
-              <h2 class="game-card__title">Orbit Strikers</h2>
-              <p class="game-card__genre">Multijugador · Sci-Fi</p>
-              <div class="game-card__footer">
-                <span class="game-card__price">Gratis</span>
-                <a href="#" class="btn btn--primary">Jugar</a>
-              </div>
+            <div>
+              <h2 class="game-card__title">Horizonte Sintético</h2>
+              <p class="game-card__meta">Ciencia ficción • PC</p>
+              <p class="game-card__price">$39.99</p>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-card__media">
+              <img src="https://placehold.co/600x375/181d2a/f3f6fc?text=Juego+3" alt="Portada de Juego 3" class="game-card__img" />
+            </div>
+            <div>
+              <h2 class="game-card__title">Arena de Campeones</h2>
+              <p class="game-card__meta">Competitivo • Multijugador</p>
+              <p class="game-card__price">$19.99</p>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-card__media">
+              <img src="https://placehold.co/600x375/181d2a/f3f6fc?text=Juego+4" alt="Portada de Juego 4" class="game-card__img" />
+            </div>
+            <div>
+              <h2 class="game-card__title">Crónicas del Bosque</h2>
+              <p class="game-card__meta">Aventura • Indie</p>
+              <p class="game-card__price">$14.99</p>
             </div>
           </article>
         </div>
       </div>
     </section>
   </main>
+
+  <footer id="contacto" class="footer">
+    <div class="footer__inner">
+      <p class="footer__copy">© 2026 Lobo Games. Todos los derechos reservados.</p>
+      <nav class="footer__nav" aria-label="Enlaces del pie de página">
+        <a href="#inicio" class="footer__link">Inicio</a>
+        <a href="#catalogo" class="footer__link">Catálogo</a>
+        <a href="#contacto" class="footer__link">Soporte</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
