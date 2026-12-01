@@ -1,138 +1,252 @@
+
 .main {
+  /* Calcula la altura mínima restando la altura del header al 100% del alto de la ventana. */
   min-height: calc(100vh - var(--header-height));
+  /* Aplica relleno de 32px arriba/abajo y 80px a izquierda/derecha. */
   padding: var(--space-8) 80px;
 }
 
+/* Abre la regla para el contenedor interno del catálogo. */
 .catalog__inner {
+  /* Limita el ancho máximo del contenido a 1280px. */
   max-width: 1280px;
+  /* Centra el bloque horizontalmente con 0 margen vertical y automático lateral. */
   margin: 0 auto;
+/* Cierra la regla .catalog__inner. */
 }
 
+/* Abre la regla para el encabezado de la sección del catálogo. */
 .catalog__header {
+  /* Agrega 24px de separación inferior bajo el encabezado. */
   margin-bottom: var(--space-6);
+/* Cierra la regla .catalog__header. */
 }
 
+/* Abre la regla para el título del catálogo. */
 .catalog__title {
+  /* Fija el tamaño de fuente en 28px. */
   font-size: 28px;
+  /* Fija la altura de línea en 36px. */
   line-height: 36px;
+  /* Aplica peso tipográfico negrita (700). */
   font-weight: 700;
+  /* Usa el color de texto principal definido en tokens. */
   color: var(--text-primary);
 }
 
+/* Abre la regla para el subtítulo del catálogo. */
 .catalog__subtitle {
+  /* Separa 8px hacia abajo desde el elemento anterior. */
   margin-top: var(--space-2);
+  /* Fija el tamaño de fuente en 16px. */
   font-size: 16px;
+  /* Usa el color de texto secundario definido en tokens. */
   color: var(--text-secondary);
+/* Cierra la regla .catalog__subtitle. */
 }
 
+/* Abre la regla para la cuadrícula de tarjetas. */
 .catalog__grid {
+  /* Activa el modelo de diseño CSS Grid. */
   display: grid;
+  /* Crea columnas automáticas de mínimo 260px y máximo 1 fracción del espacio libre. */
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  /* Deja 24px de espacio entre filas y columnas. */
   gap: var(--space-6);
+/* Cierra la regla .catalog__grid. */
 }
 
+/* Abre la regla para cada tarjeta de juego. */
 .game-card {
+  /* Activa Flexbox en la tarjeta. */
   display: flex;
+  /* Ordena los elementos internos en columna vertical. */
   flex-direction: column;
+  /* Distribuye el espacio vertical dejando extremos separados. */
   justify-content: space-between;
+  /* Aplica el color de fondo de superficie. */
   background-color: var(--bg-surface);
+  /* Dibuja un borde sólido de 1px con el color sutil de borde. */
   border: 1px solid var(--border-subtle);
+  /* Redondea las esquinas según el radio mediano. */
   border-radius: var(--radius-md);
+  /* Aplica 16px de relleno interior en todos los lados. */
   padding: var(--space-4);
+  /* Anima suavemente en 0.15s los cambios de transform y border-color. */
   transition: transform 0.15s ease, border-color 0.15s ease;
+/* Cierra la regla .game-card. */
 }
 
+/* Abre el estado hover (al pasar el cursor) de la tarjeta. */
 .game-card:hover {
+  /* Desplaza la tarjeta 3px hacia arriba sin alterar el flujo del layout. */
   transform: translateY(-3px);
+  /* Cambia el color del borde al tono de acento para hover. */
   border-color: var(--accent-hover);
+/* Cierra la regla .game-card:hover. */
 }
 
+/* Abre la regla para el contenedor multimedia de la tarjeta. */
 .game-card__media {
+  /* Mantiene una relación de aspecto de 16 de ancho por 10 de alto. */
   aspect-ratio: 16 / 10;
+  /* Redondea las esquinas del marco multimedia. */
   border-radius: var(--radius-md);
+  /* Recorta cualquier parte del contenido que sobresalga del marco. */
   overflow: hidden;
+  /* Aplica un color de fondo elevado como respaldo. */
   background-color: var(--bg-elevated);
+  /* Separa 12px hacia abajo respecto al texto de la tarjeta. */
   margin-bottom: var(--space-3);
+/* Cierra la regla .game-card__media. */
 }
 
+/* Abre la regla para la imagen dentro de la tarjeta. */
 .game-card__img {
+  /* Ocupa el 100% del ancho disponible en el contenedor. */
   width: 100%;
+  /* Ocupa el 100% del alto disponible en el contenedor. */
   height: 100%;
+  /* Cubre todo el marco manteniendo proporción y recortando sobrantes. */
   object-fit: cover;
+/* Cierra la regla .game-card__img. */
 }
 
+/* Abre la regla para el título de cada juego. */
 .game-card__title {
+  /* Fija el tamaño de fuente en 18px. */
   font-size: 18px;
+  /* Aplica peso negrita (700). */
   font-weight: 700;
+  /* Usa el color de texto principal. */
   color: var(--text-primary);
+/* Cierra la regla .game-card__title. */
 }
 
+/* Abre la regla para los metadatos del juego. */
 .game-card__meta {
+  /* Separa 4px hacia abajo desde el título. */
   margin-top: var(--space-1);
+  /* Fija el tamaño de fuente en 14px. */
   font-size: 14px;
+  /* Usa el color de texto secundario. */
   color: var(--text-secondary);
+/* Cierra la regla .game-card__meta. */
 }
 
+/* Abre la regla para el precio del juego. */
 .game-card__price {
+  /* Separa 12px hacia abajo desde los metadatos. */
   margin-top: var(--space-3);
+  /* Fija el tamaño de fuente en 16px. */
   font-size: 16px;
+  /* Aplica peso negrita (700). */
   font-weight: 700;
+  /* Resalta el precio con el color de acento para hover. */
   color: var(--accent-hover);
+/* Cierra la regla .game-card__price. */
 }
 
+/* Abre la regla para el pie de página. */
 .footer {
+  /* Aplica el color de fondo de superficie. */
   background-color: var(--bg-surface);
+  /* Dibuja una línea divisoria superior de 1px. */
   border-top: 1px solid var(--border-subtle);
+  /* Aplica 24px de relleno vertical y 80px horizontal. */
   padding: var(--space-6) 80px;
+  /* Usa el color de texto secundario. */
   color: var(--text-secondary);
+  /* Fija el tamaño de fuente en 14px. */
   font-size: 14px;
+/* Cierra la regla .footer. */
 }
 
+/* Abre la regla para el contenedor interno del footer. */
 .footer__inner {
+  /* Limita el ancho máximo a 1280px. */
   max-width: 1280px;
+  /* Centra el contenedor horizontalmente. */
   margin: 0 auto;
+  /* Activa Flexbox en el contenedor. */
   display: flex;
+  /* Centra verticalmente los elementos de la fila. */
   align-items: center;
+  /* Separa los elementos extremos dejando espacio intermedio. */
   justify-content: space-between;
+  /* Deja 16px de separación mínima entre elementos. */
   gap: var(--space-4);
+  /* Permite que los elementos salten de línea si no caben. */
   flex-wrap: wrap;
+/* Cierra la regla .footer__inner. */
 }
 
+/* Abre la regla para la navegación del footer. */
 .footer__nav {
+  /* Coloca los enlaces en fila usando Flexbox. */
   display: flex;
+  /* Deja 24px de separación entre enlaces. */
   gap: var(--space-6);
+/* Cierra la regla .footer__nav. */
 }
 
+/* Abre el estado hover de los enlaces del footer. */
 .footer__link:hover {
+  /* Cambia el color del enlace al color de texto principal al pasar el cursor. */
   color: var(--text-primary);
+/* Cierra la regla .footer__link:hover. */
 }
 
+/* Aplica las reglas internas cuando el ancho de pantalla es menor o igual a 1024px. */
 @media (max-width: 1024px) {
+  /* Abre ajuste de .main para pantallas de hasta 1024px. */
   .main {
+    /* Reduce el relleno a 24px vertical y 24px horizontal. */
     padding: var(--space-6) var(--space-6);
+  /* Cierra ajuste de .main en 1024px. */
   }
 
+  /* Abre ajuste de .footer para pantallas de hasta 1024px. */
   .footer {
+    /* Reduce el relleno del footer a 24px en todos los lados. */
     padding: var(--space-6);
+  /* Cierra ajuste de .footer en 1024px. */
   }
+/* Cierra el media query de 1024px. */
 }
 
+/* Aplica las reglas internas cuando el ancho de pantalla es menor o igual a 600px. */
 @media (max-width: 600px) {
+  /* Abre ajuste de .main para pantallas móviles de hasta 600px. */
   .main {
+    /* Reduce el relleno de .main a 16px en todos los lados. */
     padding: var(--space-4);
+  /* Cierra ajuste de .main en 600px. */
   }
 
+  /* Abre ajuste del título del catálogo en pantallas de hasta 600px. */
   .catalog__title {
+    /* Reduce el tamaño del título a 22px. */
     font-size: 22px;
+    /* Ajusta la altura de línea a 28px. */
     line-height: 28px;
+  /* Cierra ajuste de .catalog__title en 600px. */
   }
 
+  /* Abre ajuste de .footer en pantallas de hasta 600px. */
   .footer {
+    /* Aplica 24px de relleno vertical y 16px horizontal. */
     padding: var(--space-6) var(--space-4);
+  /* Cierra ajuste de .footer en 600px. */
   }
 
+  /* Abre ajuste de .footer__inner en pantallas de hasta 600px. */
   .footer__inner {
+    /* Apila los elementos del footer en columna vertical. */
     flex-direction: column;
+    /* Centra el texto horizontalmente. */
     text-align: center;
+  /* Cierra ajuste de .footer__inner en 600px. */
   }
+/* Cierra el media query de 600px. */
 }

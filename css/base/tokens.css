@@ -1,22 +1,29 @@
 :root {
-  --bg-canvas: #0b0d12;
-  --bg-surface: #121620;
-  --bg-elevated: #181d2a;
-  --text-primary: #f3f6fc;
-  --text-secondary: #9aa4b8;
-  --accent-primary: #6c5ce7;
-  --accent-hover: #8275f0;
-  --border-subtle: #242b3d;
-  --danger: #e05260;
+  /* Colores de fondo y superficies */
+  --bg-canvas: #0b0d12;       /* Fondo principal oscuro */
+  --bg-surface: #121620;      /* Fondo para header, tarjetas y footer de color negro */
+  --bg-elevated: #181d2a;     /* Fondo ligeramente más claro para elementos elevados/inputs */
 
-  --header-height: 68px;
-  --radius-md: 8px;
-  --radius-pill: 999px;
+  /* Colores de texto */
+  --text-primary: #f3f6fc;    /* Texto principal de color blanco */
+  --text-secondary: #9aa4b8;  /* Texto secundario */
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
+  /* Colores de acento, bordes y estados */
+  --accent-primary: #6c5ce7;  /* Color principal de énfasis/acción */
+  --accent-hover: #8275f0;    /* Tono más claro al pasar el cursor o enfocar */
+  --border-subtle: #242b3d;   /* Borde discreto para separar tarjetas y secciones */
+  --danger: #e05260;          /* Color para alertas, errores o acciones destructivas */
+
+  /* Dimensiones y bordes redondeados */
+  --header-height: 68px;      /* Alto fijo de la barra superior */
+  --radius-md: 8px;           /* Redondeado estándar para tarjetas, botones e inputs */
+  --radius-pill: 999px;       /* Redondeo extremo tipo píldora/cápsula */
+
+  /* Escala de espaciados (múltiplos base de 4px) */
+  --space-1: 4px;             /* Micro-separación */
+  --space-2: 8px;             /* Separación pequeña */
+  --space-3: 12px;            /* Separación compacta */
+  --space-4: 16px;            /* Separación base (1rem típico) */
+  --space-6: 24px;            /* Separación media entre bloques */
+  --space-8: 32px;            /* Separación grande de sección */
 }

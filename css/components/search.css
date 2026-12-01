@@ -1,42 +1,47 @@
 .search-form {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  width: 100%;
-  max-width: 360px;
+  display: flex; /* Coloca el input y el botón en línea horizontal */
+  align-items: center; /* Centra verticalmente ambos elementos */
+  gap: var(--space-2); /* Separa input y botón por 8px */
+  width: 100%; /* Intenta ocupar todo el ancho disponible de su padre */
+  max-width: 360px; /* Limita el ancho máximo a 360px */
 }
 
+/* Campo de texto para escribir la búsqueda */
 .search-form__input {
-  flex: 1;
-  min-width: 0;
-  height: 38px;
-  padding: 0 var(--space-3);
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
+  flex: 1; /* Crece para ocupar el espacio libre junto al botón */
+  min-width: 0; /* Permite encogerse por debajo de su ancho natural en flex sin desbordar */
+  height: 38px; /* Misma altura de 38px que el botón */
+  padding: 0 var(--space-3); /* 0 arriba/abajo y 12px a izquierda/derecha */
+  background-color: var(--bg-elevated); /* Fondo ligeramente elevado */
+  border: 1px solid var(--border-subtle); /* Borde sutil de 1px */
+  border-radius: var(--radius-md); /* Esquinas redondeadas de 8px */
+  color: var(--text-primary); /* Color del texto que escribe el usuario */
 }
 
+/* Color del texto de ayuda (placeholder) dentro del input */
 .search-form__input::placeholder {
-  color: var(--text-secondary);
+  color: var(--text-secondary); /* Color más suave que el texto ya escrito */
 }
 
+/* Estado cuando el usuario hace clic o entra con Tab al input */
 .search-form__input:focus {
-  outline: none;
-  border-color: var(--accent-primary);
+  outline: none; /* Quita el contorno por defecto del navegador */
+  border-color: var(--accent-primary); /* Resalta el borde con el color de acento principal */
 }
 
+/* Botón de buscar junto al input */
 .search-form__btn {
-  height: 38px;
-  padding: 0 var(--space-3);
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-size: 14px;
-  font-weight: 600;
+  height: 38px; /* Misma altura de 38px para alinear perfecto con el input */
+  padding: 0 var(--space-3); /* Relleno horizontal de 12px */
+  background-color: var(--bg-elevated); /* Mismo fondo elevado */
+  border: 1px solid var(--border-subtle); /* Mismo borde sutil */
+  border-radius: var(--radius-md); /* Mismas esquinas de 8px */
+  color: var(--text-primary); /* Color del texto del botón */
+  font-size: 14px; /* Tamaño de letra de 14px */
+  font-weight: 600; /* Seminegrita para que resalte la acción */
 }
 
+/* Efecto al pasar el cursor por encima del botón */
 .search-form__btn:hover {
-  border-color: var(--accent-hover);
+  border-color: var(--accent-hover); /* Aclara/cambia el borde al tono de hover */
 }

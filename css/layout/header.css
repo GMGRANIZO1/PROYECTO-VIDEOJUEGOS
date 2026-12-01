@@ -1,89 +1,100 @@
-
+/* Barra superior fija al hacer scroll */
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  height: var(--header-height);
-  background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
+  position: sticky; /* Se queda pegada arriba al bajar */ /* hace que un elemento se mueva normal con la página hasta llegar a un borde definido */
+  top: 0; /* Se pega justo en el borde superior (0px) */
+  z-index: 100; /* Queda por encima del contenido al desplazarse */
+  height: var(--header-height); /* Alto definido en las variables CSS */
+  background-color: var(--bg-surface); /* Color de fondo de superficie */
+  border-bottom: 1px solid var(--border-subtle); /* Línea divisoria inferior */
 }
 
+/* Contenedor interno centrado y alineado en fila */
 .header__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  height: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 var(--space-6);
+  display: flex; /* Activa Flexbox en fila */
+  align-items: center; /* Centra verticalmente los elementos */
+  justify-content: space-between; /* Separa marca a la izquierda y menú a la derecha */
+  gap: var(--space-4); /* Separación mínima entre elementos */
+  height: 100%; /* Ocupa todo el alto de .header */
+  max-width: 1280px; /* Limita el ancho máximo en pantallas grandes */
+  margin: 0 auto; /* Centra el contenedor horizontalmente */
+  padding: 0 var(--space-6); /* Espaciado interno a izquierda y derecha */
 }
 
+/* Nombre o logotipo de la marca */
 .header__brand {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  color: var(--text-primary);
-  white-space: nowrap;
+  font-size: 20px; /* Tamaño de letra */
+  font-weight: 800; /* Grosor extra-bold */
+  letter-spacing: 0.5px; /* Ligera separación entre letras */
+  color: var(--text-primary); /* Color principal de texto */
+  white-space: nowrap; /* Evita que el nombre se parta en dos líneas */ /*manteniéndolo en una sola línea */
 }
 
+/* Lista horizontal de enlaces de navegación */
 .header__nav-list {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  list-style: none;
+  display: flex; /* Coloca los ítems en fila */
+  align-items: center; /* Centra verticalmente cada enlace */
+  gap: var(--space-6); /* Espacio entre cada enlace */
+  list-style: none; /* Quita las viñetas de la lista */
 }
 
+/* Estilo base de cada enlace del menú */
 .header__nav-link {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  transition: color 0.15s ease;
+  font-size: 15px; /* Tamaño de texto */
+  font-weight: 500; /* Peso medio */
+  color: var(--text-secondary); /* Color secundario más suave */
+  transition: color 0.15s ease; /* Suaviza el cambio de color al pasar el cursor */
 }
 
+/* Estado hover y enlace activo */
 .header__nav-link:hover,
 .header__nav-link--active {
-  color: var(--text-primary);
+  color: var(--text-primary); /* Resalta el texto con el color principal */
 }
 
+/* Oculta el checkbox y el botón hamburguesa en escritorio */
 .header__toggle,
 .header__toggle-label {
   display: none;
 }
 
+/* Adaptación para pantallas de 820px o menos */
 @media (max-width: 820px) {
+  /* Muestra y estiliza el botón hamburguesa (☰) */
   .header__toggle-label {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    background-color: var(--bg-elevated);
-    color: var(--text-primary);
-    font-size: 18px;
-    cursor: pointer;
+    display: inline-flex; /* Visible como caja flexible en línea */
+    align-items: center; /* Centra el ícono verticalmente */
+    justify-content: center; /* Centra el ícono horizontalmente */
+    width: 38px; /* Ancho del botón */
+    height: 38px; /* Alto del botón */
+    border: 1px solid var(--border-subtle); /* Borde sutil */
+    border-radius: var(--radius-md); /* Esquinas redondeadas */
+    background-color: var(--bg-elevated); /* Fondo ligeramente elevado */
+    color: var(--text-primary); /* Color del ícono */
+    font-size: 18px; /* Tamaño del ícono */
+    cursor: pointer; /* Cursor de mano al pasar encima */
   }
 
+  /* Menú desplegable en vista móvil */
   .header__nav {
-    display: none;
-    position: absolute;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    background-color: var(--bg-surface);
-    border-bottom: 1px solid var(--border-subtle);
-    padding: var(--space-4) var(--space-6);
+    display: none; /* Oculto por defecto hasta marcar el checkbox */
+    position: absolute; /* Posicionado respecto a .header (que es sticky) */
+    top: var(--header-height); /* Empieza justo debajo del header */
+    left: 0; /* Pegado al borde izquierdo */
+    right: 0; /* Pegado al borde derecho */
+    background-color: var(--bg-surface); /* Fondo de superficie */
+    border-bottom: 1px solid var(--border-subtle); /* Borde inferior */
+    padding: var(--space-4) var(--space-6); /* Relleno interno del menú desplegado */
   }
 
+  /* Abre el menú cuando el checkbox está marcado */
   .header__toggle:checked ~ .header__nav {
-    display: block;
+    display: block; /* Muestra .header__nav */
   }
 
+  /* Apila los enlaces en columna dentro del menú móvil */
   .header__nav-list {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-4);
+    flex-direction: column; /* Cambia de fila a columna vertical */
+    align-items: flex-start; /* Alinea los enlaces a la izquierda */
+    gap: var(--space-4); /* Separa los enlaces verticalmente */
   }
 }

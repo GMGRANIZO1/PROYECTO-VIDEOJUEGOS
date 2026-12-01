@@ -1,17 +1,26 @@
+/* Botón base reutilizable */
 .btn {
+  /* permite alinear ícono y texto sin ocupar todo el ancho */
   display: inline-flex;
+  /* Centra verticalmente el contenido dentro del botón */
   align-items: center;
+  /* Centra horizontalmente el contenido dentro del botón */
   justify-content: center;
+  /* Separa 8px (--space-2) entre elementos internos, como ícono y texto */
   gap: var(--space-2);
+  /* Aplica 8px (--space-2) arriba/abajo y 16px (--space-4) a los lados */
   padding: var(--space-2) var(--space-4);
+  /* Redondea las esquinas con el radio mediano (8px) */
   border-radius: var(--radius-md);
-  border: 1px solid transparent;
+  border: 1px solid transparent; /* Reserva 1px para no saltar si luego hay borde visible */
+  /* Grosor seminegrita */
   font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
   transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
+/* Variante principal */
 .btn--primary {
   background-color: var(--accent-primary);
   color: var(--text-primary);
